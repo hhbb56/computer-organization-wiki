@@ -1,0 +1,32 @@
+# ==========================================
+# 严格保护隐私与版权：忽略全部本地原始学习资料
+# ==========================================
+raw/*
+!raw/README.md
+
+# 防止误提交大体积二进制/课件/视频/压缩包
+*.pdf
+*.ppt
+*.pptx
+*.doc
+*.docx
+*.mp4
+*.mkv
+*.mov
+*.avi
+*.mp3
+*.wav
+*.m4a
+*.zip
+*.rar
+*.7z
+
+# 系统、编辑器与临时缓存
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+__pycache__/
+.obsidian/workspace*.json
+.vscode/

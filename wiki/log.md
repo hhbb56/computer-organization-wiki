@@ -1,0 +1,62 @@
+# AI 操作日志（Operation Log）
+
+> 按时间倒序记录知识库的每一次建库、入库、修订、出题与健康检查操作。
+
+---
+
+## [2026-12-05] 完成剩余全部 3 章（第 1、6、7 章共 12 份 PDF / 151 页）批量入库与全站体检
+
+- **操作类型**：`ingest` / `lint`
+- **消化原始资料（剩余全部 12 份 PDF，151 页逐页视觉读取，至此 `raw/` 现有 18 份资料 100% 入库完毕）**：
+  - 第 1 章：`第一章.pdf`（31 页）+ `第一章测试题.pdf`（6 页，确认用户实得 17/17 满分）
+  - 第 6 章：`第六章.pdf`（16 页）、`第六章(2).pdf`（11 页）、`第六章(3).pdf`（12 页）、`第六章(4).pdf`（13 页）、`第六章5.pdf`（10 页）、`第六章6.pdf`（15 页）——共计 77 页，厘清真实授课顺序并勘误课件 9 处印刷笔误
+  - 第 7 章：`第七章.pdf`（14 页）、`第七章2.pdf`（12 页）、`第七章3.pdf`（9 页）、`第七章4.pdf`（2 页）——共计 37 页，补全例 7.7 第 (3) 问缺失解答
+- **本批新增词条（共 42 篇，全站累计 62 篇成品词条）**：
+  - **第 1 章（9 篇）**：2 篇摘要、`ch01-计算机系统概论.md`、3 篇概念、1 篇部件（`MAR/MDR/PC/IR/ACC/MQ/X`）、2 篇对比（体系结构 vs 组成、系统软件 vs 应用软件）
+  - **第 6 章（19 篇）**：6 篇摘要、`ch06-计算机的运算方法.md`、3 篇概念（原补反移码、定点/浮点/IEEE 754、算术/逻辑移位）、5 篇核心算法（补码加减溢出、原码一位/两位乘、Booth 补码乘、原码恢复/加减交替除、浮点加减 5 步规格化）、2 篇对比（四码对比、定点 vs 浮点）、2 篇大题模板（定点乘除与溢出、浮点规格化与加减）
+  - **第 7 章（14 篇）**：4 篇摘要、`ch07-指令系统.md`、5 篇概念（指令格式、扩展操作码、操作数与操作类型、寻址方式、RISC 技术）、2 篇对比（RISC vs CISC、数据寻址对比含基址 vs 变址）、2 篇大题模板（扩展操作码与格式设计、有效地址/相对转移/堆栈追踪）
+- **同步更新**：全面更新 `wiki/exam_prep/formulas.md`、`wiki/exam_prep/predictions.md`、`wiki/index.md` 与 `wiki/log.md`。
+
+---
+
+## [2026-12-05] 完成第 4 章《存储器》（5 份课件）与期中考试试卷完整入库
+
+- **操作类型**：`ingest`
+- **消化原始资料（共 6 份 PDF，42 页，全部视觉逐页读取 + 批注提取）**：
+  - `raw/lecture_slides/ch04_存储器/第四章.pdf`（11 页）、`第四章2.pdf`（9 页，核验融入 2 处个人文字批注）、`第四章5.pdf`（9 页，识别其逻辑顺位在课件 2 与课件 3 之间）、`第四章3.pdf`（5 页）、`第四章4.pdf`（6 页）
+  - `raw/past_papers/期中考试.pdf`（2 页，全部 4 道 10 分主观大题均为第 4 章内容）
+- **新增词条（共 20 篇）**：
+  - `sources/`（6 篇）：5 份第 4 章课件摘要 + 期中考试全解摘要
+  - `chapters/`（1 篇）：`ch04-存储器.md`（串联整章知识地图并显式标出缺口：海明码、多体交叉、Cache 写策略与替换算法、辅存）
+  - `concepts/`（4 篇）：存储器分类与层次结构、半导体芯片译码方式（线选法与重合法）、只读存储器 ROM 与 Flash、Cache 工作原理与地址映射（含同时访问 vs 串行访问口径差异说明）
+  - `components/`（3 篇）：SRAM 与 Intel 2114 芯片、DRAM 与 Intel 1103/4116 芯片、74138 译码器
+  - `algorithms/`（1 篇）：DRAM 刷新机制与读写时序
+  - `comparisons/`（3 篇）：SRAM vs DRAM、DRAM 三种刷新方式对比、大端模式 vs 小端模式
+  - `exam_prep/problem_patterns/`（2 篇）：主存字位扩展与 74138 片选译码（含期中 Q1/Q2 与 `A000H` 故障分析）、Cache 地址格式与性能计算（含期中 Q3/Q4 与课堂例 4.7）
+- **同步更新**：`wiki/exam_prep/formulas.md`、`wiki/exam_prep/predictions.md`、`wiki/index.md`、`wiki/log.md`。
+
+---
+
+## [2026-12-05] 初始化计算机组成原理知识库架构并归档现有 18 份原始 PDF
+
+- **操作类型**：`init` / `archive`
+- **架构改造要点（从数据库模板适配至计组体系）**：
+  1. 以**唐朔飞《计算机组成原理》**为主线章节，并在 `AGENTS.md` 与 `wiki/index.md` 建立与王道 408 / 常见外部视频的跨体系章节映射表。
+  2. 将原 `wiki/entities/` 改造为 `wiki/components/`（硬件部件、典型芯片、寄存器与指令集体系）。
+  3. 新增 `wiki/chapters/`（按章节串联全机数据通路与学习主干）与 `wiki/algorithms/`（运算方法与硬件时序流程）。
+  4. 强化 `wiki/exam_prep/`，内置 `formulas.md`、`problem_patterns/`（计算与硬件设计大题模板）、`mistake_book.md`、`predictions.md` 与 `quizzes/`。
+  5. 扩展 `raw/` 增加 `raw/videos/`（含 `video_links.md`）以配合 `raw/transcripts/` 承接后续教学视频；在 `raw/lecture_slides/` 下按章节建立子目录。
+  6. 针对本库实测发现的“雨课堂图片型 PDF + 个人批注”特点，在 `AGENTS.md` 固化了 `pymupdf` 批注提取 + 视觉页面读取双通道 SOP。
+- **新建核心文件**：
+  - `AGENTS.md`、`CLAUDE.md`
+  - `wiki/index.md`、`wiki/log.md`
+  - `wiki/_templates/`（7 套标准词条模板）
+  - `wiki/exam_prep/formulas.md`、`wiki/exam_prep/mistake_book.md`、`wiki/exam_prep/predictions.md`
+  - `raw/videos/video_links.md`
+- **原始文件无损归档清单（18 份 PDF，原文件名保持不变）**：
+  - `第一章.pdf` → `raw/lecture_slides/ch01_计算机系统概论/第一章.pdf`
+  - `第四章.pdf`、`第四章2.pdf`、`第四章3.pdf`、`第四章4.pdf`、`第四章5.pdf` → `raw/lecture_slides/ch04_存储器/`
+  - `第六章.pdf`、`第六章(2).pdf`、`第六章(3).pdf`、`第六章(4).pdf`、`第六章5.pdf`、`第六章6.pdf` → `raw/lecture_slides/ch06_计算机的运算方法/`
+  - `第七章.pdf`、`第七章2.pdf`、`第七章3.pdf`、`第七章4.pdf` → `raw/lecture_slides/ch07_指令系统/`
+  - `第一章测试题.pdf`、`期中考试.pdf` → `raw/past_papers/`
+- **下一步建议**：按章或优先从 `期中考试.pdf` / `第 4 章 存储器` 开始首次入库，或投入新 PPT/教学视频至 `raw/inbox/`。
