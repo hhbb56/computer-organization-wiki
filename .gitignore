@@ -21,6 +21,9 @@ raw/*
 *.rar
 *.7z
 
+# 个人周报与总结（仅本地保留，不同步至公开仓库）
+outputs/*周报*.md
+
 # 系统、编辑器与临时缓存
 .DS_Store
 Thumbs.db

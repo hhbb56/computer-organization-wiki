@@ -9,7 +9,7 @@
 
 - **专为计组定制的知识结构**：在传统 Wiki 基础上新增 `chapters/`（章节数据通路主干）、`components/`（典型芯片与硬件部件，如 Intel 2114 / 1103 / 4116 / 74138）、`algorithms/`（定点乘除、Booth 算法、DRAM 刷新、浮点加减等手算与硬件时序流程）与 `exam_prep/problem_patterns/`（期末高频大题模板库）。
 - **跨教材 / 教学视频兼容**：通过 [AGENTS.md](AGENTS.md) 内置跨体系章节映射表与口径差异标注机制，方便持续融合课堂课件、408 复习视频与其他教材笔记。
-- **强关联与可溯源**：全站 **65 篇** 正文词条、**439 条** 相对路径双向链接，支持在 GitHub、Obsidian、VS Code 中直接跳转浏览；每条定义、公式与例题均配有来源摘要页索引。
+- **强关联与可溯源**：全站 **84 篇** 正文词条、数百条相对路径双向链接，支持在 GitHub、Obsidian、VS Code 中直接跳转浏览；每条定义、公式与例题均配有课件/视频来源摘要页索引。
 - **隐私与版权隔离**：本地 `raw/` 目录用于存放只读原始课件、试卷与视频，已通过 `.gitignore` 完整排除在公开仓库之外。
 
 ---
@@ -17,7 +17,7 @@
 ## 快速导航
 
 - **全局总目录与进度台账**：[wiki/index.md](wiki/index.md)
-- **AI 维护工作手册**：[AGENTS.md](AGENTS.md)（兼容入口：[CLAUDE.md](CLAUDE.md)）
+- **AI 维护工作手册**：[AGENTS.md](AGENTS.md)
 - **全书核心公式与单位速查表**：[wiki/exam_prep/formulas.md](wiki/exam_prep/formulas.md)
 - **高频考点与复习预测**：[wiki/exam_prep/predictions.md](wiki/exam_prep/predictions.md)
 - **操作日志**：[wiki/log.md](wiki/log.md)
@@ -28,13 +28,14 @@
 | --- | --- | :---: | --- |
 | **第 1 章** 计算机系统概论 | 第 1 章 概述 | 🟢 已完成 | [ch01-计算机系统概论.md](wiki/chapters/ch01-计算机系统概论.md) |
 | **第 3 章** 系统总线 | 第 6 章 总线 | ⚪ 待补充 | — |
-| **第 4 章** 存储器 | 第 3 章 存储系统 | 🟢 核心已完成 | [ch04-存储器.md](wiki/chapters/ch04-存储器.md) |
+| **第 4 章** 存储器 | 第 3 章 存储系统 | 🟢 全章完整覆盖 | [ch04-存储器.md](wiki/chapters/ch04-存储器.md) |
 | **第 5 章** 输入输出系统 | 第 7 章 I/O 系统 | ⚪ 待补充 | — |
-| **第 6 章** 计算机的运算方法 | 第 2 章 数据表示与运算 | 🟢 核心已完成 | [ch06-计算机的运算方法.md](wiki/chapters/ch06-计算机的运算方法.md) |
+| **第 6 章** 计算机的运算方法 | 第 2 章 数据表示与运算 | 🟢 主干完整（含 ALU/CLA） | [ch06-计算机的运算方法.md](wiki/chapters/ch06-计算机的运算方法.md) |
 | **第 7 章** 指令系统 | 第 4 章 指令系统 | 🟢 已完成 | [ch07-指令系统.md](wiki/chapters/ch07-指令系统.md) |
-| **第 8-10 章** CPU 与控制单元 | 第 5 章 中央处理器 | ⚪ 待补充 | — |
+| **第 8 章** CPU 的结构和功能 | 第 5 章 CPU（前半） | 🟢 全章已完成 | [ch08-CPU的结构和功能.md](wiki/chapters/ch08-CPU的结构和功能.md) |
+| **第 9-10 章** 控制单元 | 第 5 章 CPU（后半） | ⚪ 待补充 | — |
 
-### 6 篇高频压轴大题模板
+### 8 篇高频压轴大题模板
 
 1. [主存字位扩展、74138 译码连线与片选故障排查](wiki/exam_prep/problem_patterns/主存字位扩展与74138片选译码.md)
 2. [Cache 地址格式拆分与性能计算](wiki/exam_prep/problem_patterns/cache-地址格式与性能计算.md)
@@ -42,6 +43,8 @@
 4. [浮点编码转换、规格化与加减运算](wiki/exam_prep/problem_patterns/浮点规格化与加减运算大题模板.md)
 5. [扩展操作码计算与指令格式综合设计](wiki/exam_prep/problem_patterns/扩展操作码与指令格式设计.md)
 6. [寻址方式有效地址 EA、相对转移与堆栈追踪计算](wiki/exam_prep/problem_patterns/寻址方式有效地址与相对堆栈计算.md)
+7. [流水线性能计算与冒险时空图分析](wiki/exam_prep/problem_patterns/流水线性能与冒险时空图计算.md)
+8. [多重中断屏蔽字设计与指令访存次数计数](wiki/exam_prep/problem_patterns/多重中断屏蔽字与指令访存次数.md)
 
 ---
 
@@ -51,7 +54,6 @@
 computer-organization-wiki/
 ├── README.md                  # 仓库说明与快速入口
 ├── AGENTS.md                  # AI 维护工作手册（唯一规则真源）
-├── CLAUDE.md                  # 兼容入口（指向 AGENTS.md）
 ├── raw/                       # 本地原材料只读区（.gitignore 已排除原文件）
 ├── wiki/                      # AI 持续维护的结构化知识成品区
 │   ├── index.md               # 全局导航地图与进度台账
